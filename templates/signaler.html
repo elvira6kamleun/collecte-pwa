@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block titre %}Signaler - Collecte Ordures{% endblock %}
+{% block contenu %}
+<h2>Signaler un dépôt</h2>
+<form id="form-signal">
+  <label for="quartier">Quartier *</label>
+  <input id="quartier" name="quartier" required placeholder="Ex : Tsinga">
+
+  <label for="type_dechet">Type de déchet *</label>
+  <select id="type_dechet" name="type_dechet" required>
+    <option value="">Choisir…</option>
+    <option>Ordures ménagères</option>
+    <option>Plastique</option>
+    <option>Déchets verts</option>
+    <option>Encombrants</option>
+    <option>Autre</option>
+  </select>
+
+  <label for="description">Description</label>
+  <textarea id="description" name="description" rows="3" placeholder="Précisions sur l'emplacement…"></textarea>
+
+  <label for="photo">Photo</label>
+  <input id="photo" name="photo" type="file" accept="image/*" capture="environment">
+
+  <button type="button" id="btn-gps" class="sec">Utiliser ma position GPS</button>
+  <small id="gps-info"></small>
+
+  <button type="submit">Envoyer le signalement</button>
+</form>
+<div id="msg" class="msg" role="status"></div>
+{% endblock %}

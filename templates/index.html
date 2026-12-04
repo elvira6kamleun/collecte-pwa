@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block contenu %}
+<div class="grille">
+  <a class="tuile" href="/signaler"><strong>Signaler un dépôt</strong><span>Photo, position GPS et description</span></a>
+  <a class="tuile" href="/signalements"><strong>Suivre les signalements</strong><span>Statut : en attente, en cours, collecté</span></a>
+  <a class="tuile" href="/planning"><strong>Planning de passage</strong><span>Jours et heures par quartier</span></a>
+  <button id="btn-install" class="sec" hidden>Installer l'application</button>
+</div>
+{% endblock %}

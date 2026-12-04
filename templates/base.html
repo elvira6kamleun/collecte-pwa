@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2e7d32">
+  <title>{% block titre %}Collecte Ordures{% endblock %}</title>
+  <link rel="manifest" href="/static/manifest.json">
+  <link rel="icon" href="/static/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="/static/icons/icon-192.png">
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <header>
+    <h1>♻ Collecte Ordures</h1>
+    <span id="etat-reseau" class="badge ok">En ligne</span>
+  </header>
+  <main>
+    <div id="info-file"></div>
+    {% block contenu %}{% endblock %}
+  </main>
+  <nav>
+    <a href="/" class="{{ 'actif' if request.path == '/' }}">Accueil</a>
+    <a href="/signaler" class="{{ 'actif' if request.path == '/signaler' }}">Signaler</a>
+    <a href="/signalements" class="{{ 'actif' if request.path == '/signalements' }}">Suivi</a>
+    <a href="/planning" class="{{ 'actif' if request.path == '/planning' }}">Planning</a>
+  </nav>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
